@@ -1,4 +1,7 @@
-# bmvc-bi-etl-js-svg
+# Dashboard Sales ETL
+```
+bmvc-bi-etl-js-svg
+```
 
 Aplicação web leve de **Business Intelligence (BI)** com pipeline **ETL (Extract, Transform, Load)** no lado do cliente, construída exclusivamente com **HTML5, CSS3, JavaScript Vanilla e SVG nativo** — sem frameworks ou bibliotecas externas.
 
