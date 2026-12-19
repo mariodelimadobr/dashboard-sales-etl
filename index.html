@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>BI Dashboard — ETL Pipeline (JSON/CSV + SVG)</title>
+ <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+ <header class="topbar">
+  <div>
+   <h1>BI Dashboard &bull; ETL Engine</h1>
+   <p class="subtitle">Extract (CSV/JSON) &rarr; Transform &rarr; Load (SVG Nativo)</p>
+  </div>
+  <div class="actions">
+   <label class="btn btn-secondary">
+    Importar CSV
+    <input type="file" id="uploadCsv" accept=".csv" hidden />
+   </label>
+   <label class="btn btn-secondary">
+    Importar JSON
+    <input type="file" id="uploadJson" accept=".json" hidden />
+   </label>
+   <button class="btn btn-primary" id="btnReload">Carregar Dados Padrão</button>
+  </div>
+ </header>
+
+ <section class="filters">
+  <div class="filter-group">
+   <label for="filterCategoria">Categoria</label>
+   <select id="filterCategoria">
+    <option value="TODAS">Todas</option>
+   </select>
+  </div>
+  <div class="filter-group">
+   <label for="filterRegiao">Região</label>
+   <select id="filterRegiao">
+    <option value="TODAS">Todas</option>
+   </select>
+  </div>
+  <div class="etl-status" id="etlStatus">Aguardando pipeline...</div>
+ </section>
+
+ <main class="dashboard">
+  <!-- KPIs -->
+  <section class="kpi-grid">
+   <article class="card kpi">
+    <span>Faturamento Total</span>
+    <strong id="kpiFaturamento">R$ 0,00</strong>
+   </article>
+   <article class="card kpi">
+    <span>Itens Vendidos</span>
+    <strong id="kpiQuantidade">0</strong>
+   </article>
+   <article class="card kpi">
+    <span>Ticket Médio</span>
+    <strong id="kpiTicket">R$ 0,00</strong>
+   </article>
+   <article class="card kpi">
+    <span>Registros (ETL)</span>
+    <strong id="kpiRegistros">0</strong>
+   </article>
+  </section>
+
+  <!-- Gráficos SVG -->
+  <section class="charts-grid">
+   <article class="card chart-card">
+    <h2>Faturamento por Categoria</h2>
+    <div id="chartBar" class="svg-container"></div>
+   </article>
+
+   <article class="card chart-card">
+    <h2>Participação por Região</h2>
+    <div id="chartDonut" class="svg-container"></div>
+   </article>
+
+   <article class="card chart-card span-2">
+    <h2>Evolução Mensal (Realizado vs Meta)</h2>
+    <div id="chartLine" class="svg-container"></div>
+   </article>
+  </section>
+
+  <!-- Tabela de Dados Transformados -->
+  <section class="card">
+   <h2>Dataset Carregado (Pós-Transformação)</h2>
+   <div class="table-wrapper">
+    <table id="dataTable">
+     <thead>
+      <tr>
+       <th>Data</th>
+       <th>Mês</th>
+       <th>Categoria</th>
+       <th>Produto</th>
+       <th>Região</th>
+       <th>Qtd</th>
+       <th>Valor Unit.</th>
+       <th>Total</th>
+      </tr>
+     </thead>
+     <tbody></tbody>
+    </table>
+   </div>
+  </section>
+ </main>
+
+ <script src="etl-engine.js"></script>
+ <script src="charts-svg.js"></script>
+ <script src="app.js"></script>
+</body>
+
+</html>

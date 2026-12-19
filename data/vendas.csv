@@ -1,0 +1,10 @@
+data,categoria,produto,quantidade,valor_unitario,regiao
+2026-01-15,Software,Licenca Web,5,450.00,Norte
+2026-01-20,Consultoria,Setup ETL,2,1200.00,Sul
+2026-02-05,Software,Licenca Web,8,450.00,Sudeste
+2026-02-18,Suporte,Plano Mensal,15,150.00,Norte
+2026-03-02,Consultoria,Auditoria BI,3,950.00,Sul
+2026-03-14,Software,Add-on IA,4,600.00,Sudeste
+2026-03-22,Suporte,Plano Mensal,20,150.00,Sul
+2026-04-08,Software,Licenca Web,10,450.00,Norte
+2026-04-19,Consultoria,Setup ETL,4,1200.00,Sudeste
